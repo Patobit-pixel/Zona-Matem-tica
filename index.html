@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zona Matemática</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS GENERALES Y ACCESIBILIDAD --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #3a4750; /* Texto oscuro pero suave, evita el negro puro */
+            background-color: #f7f9fc; /* Fondo general con un levísimo toque celeste/gris frío */
+        }
+        h1, h2, h3 {
+            color: #4a5568; /* Gris azulado elegante para los títulos */
+            margin-bottom: 15px;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN FIJA (Celeste Pastel Suave) --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #d2e6f1; /* Celeste pastel claro */
+            padding: 12px 20px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c4a5e; /* Texto legible sobre el celeste */
+        }
+        .nav-menu {
+            list-style: none;
+            display: flex;
+        }
+        .nav-menu li {
+            position: relative;
+        }
+        .nav-menu a {
+            color: #2c4a5e;
+            text-decoration: none;
+            padding: 8px 14px;
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .nav-menu a:hover {
+            background-color: #fbe3e8; /* Rosa pastel al pasar el cursor */
+            border-radius: 4px;
+            color: #6c4b5e;
+        }
+        
+        /* Menú desplegable para organizar los contenidos */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.05);
+            list-style: none;
+            border-radius: 4px;
+            border-top: 3px solid #fbe3e8;
+        }
+        .dropdown-content a {
+            color: #3a4750;
+            padding: 12px 16px;
+        }
+        .dropdown-content a:hover {
+            background-color: #eaf4f9;
+            color: #2c4a5e;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            max-width: 1100px;
+            margin: 90px auto 40px auto; /* Margen para no taparse con la navbar fija */
+            padding: 20px;
+        }
+
+        /* --- BANNER DE INICIO (Degradado Pastel Rosa y Celeste) --- */
+        .hero-banner {
+            background: linear-gradient(135deg, #fbe3e8 0%, #d2e6f1 100%);
+            color: #3a4750;
+            padding: 45px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .hero-banner h1 {
+            color: #4a5568;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        .hero-banner p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #5a6578;
+        }
+
+        /* --- BOTONES DE ACCESO VISUAL --- */
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .grid-btn {
+            background-color: rgba(255, 255, 255, 0.7);
+            color: #2c4a5e;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .grid-btn:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* --- TARJETAS DE CONTENIDO (Bordes con acentos suaves) --- */
+        .section-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+            border-left: 6px solid #d2e6f1; /* Detalle lateral izquierdo celeste */
+        }
+        .section-card:nth-of-type(even) {
+            border-left-color: #fbe3e8; /* Alterna detalle lateral izquierdo a rosa */
+        }
+        
+        /* --- AJUSTE DE ALINEACIÓN PARA LAS VIÑETAS --- */
+        .section-card ul, .section-card ol {
+            padding-left: 25px; /* Mueve las viñetas hacia la derecha dentro de la tarjeta */
+            margin-top: 10px;   /* Da un espacio cómodo con el párrafo anterior */
+            margin-bottom: 10px;/* Separa la lista del párrafo siguiente */
+        }
+        .section-card li {
+            margin-bottom: 5px; /* Da un ligero espacio vertical entre cada viñeta */
+        }
+        
+        /* --- ELEMENTOS DIDÁCTICOS --- */
+        .analogy-box {
+            background-color: #f9fbfd; /* Fondo casi blanco azulado */
+            border-left: 4px solid #b6d4e9; /* Borde celeste intermedio */
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .example-table {
+            width: 100%;
+            max-width: 400px;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .example-table th, .example-table td {
+            border: 1px solid #e2e8f0;
+            padding: 10px 14px;
+            text-align: center;
+        }
+        .example-table th {
+            background-color: #fdf5f7; /* Encabezado de tabla rosa pastel muy tenue */
+            color: #6c4b5e;
+        }
+        
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        .flex-child {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        /* --- ENLACES DE LA BIBLIOGRAFÍA --- */
+        .biblio-link {
+            color: #2c4a5e;
+            text-decoration: none;
+            word-break: break-all; /* Evita que los enlaces largos rompan el diseño en móviles */
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .biblio-link:hover {
+            color: #b56c8a;
+            text-decoration: underline;
+        }
+
+        /* --- IMÁGENES Y SIMULADORES --- */
+        .embed-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #f0f4f8;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .embed-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .geogebra-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s;
+            border: 1px solid #bbf7d0;
+            background-color: #e6f7ed;
+            color: #1e4620;
+        }
+        .geogebra-btn:hover {
+            background-color: #d2f4df;
+        }
+
+        /* --- COMPONENTE DE INTERACTIVIDAD (EJERCICIOS) --- */
+        .quiz-container {
+            background-color: #fafbfc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #edf2f7;
+        }
+        .quiz-option {
+            display: block;
+            margin: 10px 0;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quiz-option:hover {
+            background: #fdf5f7; /* Cambio a rosa suave en hover */
+            border-color: #fbc3e8;
+        }
+        .feedback {
+            margin-top: 12px;
+            font-weight: bold;
+            display: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .feedback.correct {
+            background-color: #e6f4ea;
+            color: #137333;
+            display: block;
+        }
+        .feedback.incorrect {
+            background-color: #fce8e6;
+            color: #c5221f;
+            display: block;
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            background-color: #eaeff4; /* Grisáceo con tintes celestes para cerrar suavemente */
+            color: #4a5568;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            border-top: 1px solid #d2e6f1;
+        }
+
+        /* --- RESPONSIVIDAD MÓVIL --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-menu {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-menu a {
+                padding: 6px 10px;
+                font-size: 0.85rem;
+            }
+            .container {
+                margin-top: 150px;
+            }
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background-color: #eaf4f9;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Zona Matemática</div>
+        <ul class="nav-menu">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#concepto">Concepto</a></li>
+            <li><a href="#dominio-rango">Dominio y Rango</a></li>
+            <li class="dropdown">
+                <a href="#tipos" class="dropbtn">Tipos de Funciones ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="#f-constante">Función Constante</a></li>
+                    <li><a href="#f-lineal">Función Lineal</a></li>
+                    <li><a href="#f-cuadratica">Función Cuadrática</a></li>
+                    <li><a href="#f-raiz">Función Raíz Cuadrada</a></li>
+                    <li><a href="#f-absoluto">Función Valor Absoluto</a></li>
+                </ul>
+            </li>
+            <li><a href="#analisis">Análisis</a></li>
+            <li><a href="#recursos">Multimedia</a></li>
+            <li><a href="#ejercicios">Ejercicios</a></li>
+            <li><a href="#creditos">Créditos</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section id="inicio" class="hero-banner">
+            <h1>¡Bienvenidos a Zona Matemática!</h1>
+            <p>Recurso educativo digital interactivo diseñado para estudiantes de Primero de Bachillerato.</p>
+            <div class="grid-menu">
+                <a href="#concepto" class="grid-btn">Concepto de Función</a>
+                <a href="#dominio-rango" class="grid-btn">Dominio y Rango</a>
+                <a href="#tipos" class="grid-btn">Tipos de Funciones</a>
+                <a href="#ejercicios" class="grid-btn">Practicar Ejercicios</a>
+            </div>
+        </section>
+
+        <div class="section-card">
+            <h2>¿Qué son las funciones y por qué son importantes?</h2>
+            <p>Las funciones son relaciones entre 2 cantidades donde cada valor de entrada tiene un único resultado.</p>
+            
+            <div class="analogy-box">
+                <strong>En palabras más sencillas:</strong> Imagina una caja; tú le dices algo por una entrada y la máquina siempre te devuelve una sola respuesta.
+                <br><br>
+                <strong>Por ejemplo:</strong>
+                <ul>
+                    <li>Si metes el número 2, sale 4.</li>
+                    <li>Si metes el número 3, sale el número 6.</li>
+                </ul>
+            </div>
+
+            <p>Las funciones nos ayudan a representar situaciones de la vida cotidiana, como el precio de productos cuando vamos a comprar, distancias recorridas, etc.</p>
+            <br>
+            <h3>¿Por qué son importantes?</h3>
+            <p>Las funciones se utilizan en matemáticas o física o en diferentes áreas que necesitemos resolver problemas o analizar datos. Específicamente nos ayudan a:</p>
+            <ul>
+                <li>Organizar información.</li>
+                <li>Entender cómo cambian las cosas.</li>
+                <li>Resolver problemas de manera más fácil.</li>
+            </ul>
+        </div>
+
+        <section id="concepto" class="section-card">
+            <h2>Concepto de Función</h2>
+            <p>Una función es una relación entre dos variables. A cada valor de la variable independiente le corresponde un solo valor de la variable dependiente.</p>
+            
+            <div class="flex-container">
+                <div class="flex-child">
+                    <h3>Ejemplo Cotidiano:</h3>
+                    <p>Si un cuaderno cuesta $2, podemos organizar la información de la siguiente manera:</p>
+                    <table class="example-table">
+                        <thead>
+                            <tr>
+                                <th>Cantidad de Cuadernos (x)</th>
+                                <th>Precio Final (y)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1 cuaderno</td><td>$2</td></tr>
+                            <tr><td>2 cuadernos</td><td>$4</td></tr>
+                            <tr><td>3 cuadernos</td><td>$6</td></tr>
+                        </tbody>
+                    </table>
+                    <p><em>El precio depende de la cantidad de cuadernos.</em></p>
+                </div>
+                <div class="flex-child">
+                    <h3>Representaciones de una función</h3>
+                    <p>Las funciones pueden representarse mediante:</p>
+                    <ul>
+                        <li>Tablas de valores</li>
+                        <li>Gráficas</li>
+                        <li>Fórmulas matemáticas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="dominio-rango" class="section-card">
+            <h2>Dominio y Rango</h2>
+            <p><strong>¿Qué es el dominio?</strong> Es el conjunto de valores que puede tomar la variable independiente <em>x</em>.</p>
+            <p><strong>¿Qué es el rango?</strong> Es el conjunto de resultados que obtiene la función <em>y</em>.</p>
+            
+            <div class="analogy-box">
+                <strong>Ejemplo de Restricción Natural:</strong> El dominio son los números mayores o iguales a 0, porque no existe raíz cuadrada de números negativos en los números reales.
+            </div>
+        </section>
+
+        <section id="tipos" class="section-card">
+            <h2>Tipos de Funciones</h2>
+            <p>A continuación se clasifican y analizan las funciones fundamentales explicadas paso a paso:</p>
+            <br>
+
+            <div id="f-constante" style="margin-bottom: 20px; padding-top: 10px;">
+                <h3>1. Función Constante</h3>
+                <p>Tiene siempre el mismo valor. Su gráfica es una línea horizontal.</p>
+                <p><strong>Ejemplo:</strong> <code>f(x) = 3</code></p>
+            </div>
+            <hr style="border: 0; height: 1px; background: #e2e8f0; margin: 15px 0;">
+
+            <div id="f-lineal" style="margin-bottom: 20px; padding-top: 10px;">
+                <h3>2. Función Lineal / Polinomio de Primer Grado</h3>
+                <p>Su gráfica es una recta. Se compone en su definición matemática como una función formada por sumas y restas de potencias de x.</p>
+                <p><strong>Ejemplos:</strong></p>
+                <ul>
+                    <li><code>f(x) = 2x + 1</code></li>
+                    <li><code>f(x) = 3x - 2</code></li>
+                </ul>
+            </div>
+            <hr style="border: 0; height: 1px; background: #e2e8f0; margin: 15px 0;">
+
+            <div id="f-cuadratica" style="margin-bottom: 20px; padding-top: 10px;">
+                <h3>3. Función Cuadrática / Polinomio de Segundo Grado (Especial)</h3>
+                <p>Estas son funciones de segundo grado. Su gráfica es una parábola que puede abrir hacia arriba o hacia abajo, y posee un vértice.</p>
+                <p><strong>Forma general:</strong> <code>f(x) = ax² + bx + c</code></p>
+                <p><strong>Ejemplos:</strong></p>
+                <ul>
+                    <li><code>f(x) = x²</code></li>
+                    <li><code>f(x) = x² - 4x + 3</code></li>
+                </ul>
+                <p><strong>Aplicaciones:</strong> Se usan para calcular trayectorias, movimientos y áreas.</p>
+            </div>
+            <hr style="border: 0; height: 1px; background: #e2e8f0; margin: 15px 0;">
+
+            <div id="f-raiz" style="margin-bottom: 20px; padding-top: 10px;">
+                <h3>4. Función Raíz Cuadrada</h3>
+                <p>Es una función donde el valor de salida es la raíz cuadrada de x. Su fórmula base es <code>f(x) = √x</code>.</p>
+                <p><strong>Características:</strong></p>
+                <ul>
+                    <li>Solo acepta números positivos y cero.</li>
+                    <li>Su gráfica empieza en el origen.</li>
+                </ul>
+            </div>
+            <hr style="border: 0; height: 1px; background: #e2e8f0; margin: 15px 0;">
+
+            <div id="f-absoluto" style="padding-top: 10px;">
+                <h3>5. Función Valor Absoluto</h3>
+                <p>El valor absoluto representa la distancia de un número al cero. Su fórmula es <code>f(x) = |x|</code>.</p>
+                <p><strong>Características:</strong></p>
+                <ul>
+                    <li>Nunca da resultados negativos.</li>
+                    <li>Su gráfica tiene forma de "V".</li>
+                </ul>
+                <p><strong>Ejemplo práctico:</strong> <code>|5| = 5</code> y <code>|-5| = 5</code></p>
+            </div>
+        </section>
+
+        <section id="analisis" class="section-card">
+            <h2>Análisis Básico de Funciones</h2>
+            <p>Para interpretar correctamente el comportamiento de cualquier gráfica, revisamos estos conceptos:</p>
+            <br>
+            <ul>
+                <li><strong>Crecimiento:</strong> Una función crece cuando sus valores aumentan de izquierda a derecha.</li>
+                <li><strong>Decrecimiento:</strong> Una función decrece cuando sus valores disminuyen.</li>
+                <li><strong>Cortes con los ejes:</strong>
+                    <ul>
+                        <li>Corte con el eje X: ocurre cuando <code>y = 0</code></li>
+                        <li>Corte con el eje Y: ocurre cuando <code>x = 0</code></li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <section id="recursos" class="section-card">
+            <h2>Recursos Multimedia y Herramientas Online</h2>
+            <p>Aprovecha las bondades de las herramientas digitales interactives para visualizar y modelar tus funciones en línea de manera dinámica:</p>
+            
+            <div style="margin: 20px 0;">
+                <h3>Simulador Interactivo en Línea</h3>
+                <p><strong>GeoGebra:</strong> Este es un sitio muy interactivo y muy fácil de usar, así que puedes utilizarlo las veces que tú desees para graficar tus funciones en tiempo real.</p>
+                <a href="https://www.geogebra.org/calculator" target="_blank" class="geogebra-btn">Abrir Graficador de GeoGebra Externo</a>
+            </div>
+
+            <h3>Video Educativo: Uso de Funciones Diarias</h3>
+            <div class="embed-container">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/NXXj59Awlh8?si=5yoa9lWYYt9xG0Ze" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section id="ejercicios" class="section-card">
+            <h2>Banco de Ejercicios Interactivos</h2>
+            <p>Responde las siguientes preguntas basadas en el material de estudio para comprobar tus conocimientos:</p>
+            
+            <div class="quiz-container">
+                <h3>Ejercicio 1: Tabla de valores</h3>
+                <p>Dada la función <strong>f(x) = x + 2</strong>, si nuestra variable de entrada toma el valor de <strong>x = 3</strong>, ¿cuál es el resultado de salida?</p>
+                <span class="quiz-option" onclick="checkAnswer(1, false)">Salida = 4</span>
+                <span class="quiz-option" onclick="checkAnswer(1, true)">Salida = 5</span>
+                <span class="quiz-option" onclick="checkAnswer(1, false)">Salida = 6</span>
+                <div id="feedback-1" class="feedback"></div>
+            </div>
+
+            <div class="quiz-container">
+                <h3>Ejercicio 2: Identificar el tipo de función</h3>
+                <p>¿Qué tipo de función representa la fórmula matemática <strong>f(x) = 5</strong> sabiendo que su gráfica es una línea horizontal?</p>
+                <span class="quiz-option" onclick="checkAnswer(2, true)">Función Constante</span>
+                <span class="quiz-option" onclick="checkAnswer(2, false)">Función Lineal</span>
+                <span class="quiz-option" onclick="checkAnswer(2, false)">Función Cuadrática</span>
+                <div id="feedback-2" class="feedback"></div>
+            </div>
+        </section>
+
+        <section id="creditos" class="section-card">
+            <h2>Créditos y Bibliografía</h2>
+            
+            <div class="flex-container" style="margin-bottom: 25px;">
+                <div class="flex-child" style="background-color: #fdf5f7; padding: 15px; border-radius: 8px; border: 1px dashed #fbc3e8;">
+                    <strong>Docente:</strong>
+                    <p style="font-size: 1.1rem; color: #6c4b5e; font-weight: 600; margin-top: 5px;">Yulia Díaz</p>
+                </div>
+                <div class="flex-child" style="background-color: #eaf4f9; padding: 15px; border-radius: 8px; border: 1px dashed #b6d4e9;">
+                    <strong>Estudiante:</strong>
+                    <p style="font-size: 1.1rem; color: #2c4a5e; font-weight: 600; margin-top: 5px;">Romina Daniela Villagran Carrillo</p>
+                </div>
+            </div>
+
+            <h3>Enlaces Bibliográficos</h3>
+            <p>La información contenida en este sitio web educativo fue obtenida y adaptada de las siguientes fuentes oficiales:</p>
+            <ol>
+                <li>
+                    <a class="biblio-link" href="https://www.significados.com/funciones-matematicas/?utm_source=copilot.com" target="_blank">
+                        Significados: Funciones Matemáticas (Enlace de referencia principal)
+                    </a>
+                </li>
+                <li>
+                    <a class="biblio-link" href="https://www.significados.com/funciones-matematicas/?utm_source=copilot.com" target="_blank">
+                        Significados: Conceptos y Tipos de Funciones en Álgebra
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+    </div>
+
+    <footer>
+        <p><strong>Área de Matemáticas</strong></p>
+        <p>Curso: Primero de Bachillerato | Proyecto Educativo Interactivo</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: #7f8c8d;">Evaluación Formativa</p>
+    </footer>
+
+    <script>
+        function checkAnswer(questionNum, isCorrect) {
+            const feedbackElement = document.getElementById(`feedback-${questionNum}`);
+            
+            if (isCorrect) {
+                feedbackElement.textContent = "¡Excelente! Respuesta correcta. Solución: Evaluando la función de manera correcta.";
+                feedbackElement.className = "feedback correct";
+            } else {
+                feedbackElement.textContent = "Inténtalo de nuevo. Recuerda revisar la definición de la fórmula o del tipo de gráfica.";
+                feedbackElement.className = "feedback incorrect";
+            }
+        }
+    </script>
+</body>
+</html>
